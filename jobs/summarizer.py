@@ -1,8 +1,9 @@
-from ollama import generate
+from ollama import AsyncClient
 
-def generate_summary(reel_transcript, reel_description, screenshot_text):
+async def generate_summary(reel_transcript, reel_description, screenshot_text):
     try:
-        response = generate(
+        client = AsyncClient()
+        response = await client.generate(
             model = "granite4",
             prompt = (
                 f"""
@@ -29,6 +30,6 @@ def generate_summary(reel_transcript, reel_description, screenshot_text):
                 """ 
             )
         )
+        return response.get("response")
     except Exception:
         return None
-    return response.get("response")
